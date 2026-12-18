@@ -1,6 +1,6 @@
 const custo = 62.23;
 const preco = 128.90;
-const desconto = 20;
+const desconto = 0;
 const comissaoShopee = 0.14;
 const taxaFixa = 4.50;
 const imposto = 0.0883;
