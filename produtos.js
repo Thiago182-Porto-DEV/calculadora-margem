@@ -29,4 +29,4 @@ comLucro.forEach((item) => {
 });
 
 const bons = comLucro.filter((item) => item.lucro > 10);
-console.log("Produtos com lucro acima de R$ 15:", bons.length);
+console.log("Produtos com lucro acima de R$ 10:", bons.length);
