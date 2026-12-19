@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Margem</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0d1117; color: #e6edf3; padding: 40px; }
+    h1 { color: #ff5858; }
+    label { display: block; margin-top: 16px; }
+    input { padding: 8px; font-size: 16px; width: 200px; }
+    button { margin-top: 20px; padding: 10px 24px; font-size: 16px; background: #238636; color: white; border: none; cursor: pointer; }
+    #resultado { margin-top: 24px; font-size: 22px; }
+  </style>
+</head>
+<body>
+  <h1>Calculadora de Margem</h1>
+
+  <label>Custo do produto (R$)</label>
+  <input id="custo" type="number" step="0.01" value="0">
+
+  <label>Preço de venda (R$)</label>
+  <input id="preco" type="number" step="0.01" value="0">
+
+  <br>
+  <button onclick="calcular()">Calcular lucro</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function faixaShopee(preco) {
+      if (preco <= 79.99) return { percentual: 0.20, fixo: 4.50 };
+      if (preco <= 99.99) return { percentual: 0.14, fixo: 16 };
+      if (preco <= 199.99) return { percentual: 0.14, fixo: 20 };
+      return { percentual: 0.14, fixo: 26 };
+    }
+
+    function calcular() {
+  const custo = Number(document.getElementById("custo").value);
+  const preco = Number(document.getElementById("preco").value);
+  const faixa = faixaShopee(preco);
+  const comissaoPercentual = preco * faixa.percentual;
+  const comissaoTotal = comissaoPercentual + faixa.fixo;
+  const das = preco * 0.0746;
+  const lucro = preco - custo - comissaoTotal - das;
+  const margem = (lucro / preco) * 100;
+  const cor = margem > 10 ? "#3fb950" : "#f85149";
+
+  document.getElementById("resultado").innerHTML =
+    "<p>Preço de venda: R$ " + preco.toFixed(2) + "</p>" +
+    "<p>Custo do produto: R$ " + custo.toFixed(2) + "</p>" +
+    "<p>Faixa aplicada: " + ((faixa.percentual * 100).toFixed(0)) + "% + R$ " + faixa.fixo.toFixed(2) + " fixo</p>" +
+    "<p>Comissão percentual: R$ " + comissaoPercentual.toFixed(2) + "</p>" +
+    "<p>Comissão total: R$ " + comissaoTotal.toFixed(2) + "</p>" +
+    "<p>Imposto (DAS segregado 7,46%): R$ " + das.toFixed(2) + "</p>" +
+    "<p style='color:" + cor + "'><strong>Lucro por unidade: R$ " + lucro.toFixed(2) +
+    " (" + margem.toFixed(1) + "% do preço)</strong></p>";
+}
+  </script>
+</body>
+</html>
